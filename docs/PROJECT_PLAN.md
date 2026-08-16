@@ -8,7 +8,7 @@
 
 本项目是一个**完全本地化部署**的 AI Agent 系统，基于 **AMD Radeon GPU** 与 **ROCm** 软件栈构建。所有推理计算均在本地 GPU 上完成，确保数据隐私与低延迟响应。
 
-**项目名称**：Radeon-Assistant 
+**项目名称**：磐石 Panshi（本地私有 AI Agent 系统）
 **作者**：RainmeoX 
 **赛道**：GOAI 大赛赛道二（无界应用 · 本地私有 AI Agent）
 
@@ -350,8 +350,7 @@ Phase 6: 文档与提交
 ├── [ ] 完善 README.md
 ├── [ ] 创建 Project Specification Document (PDF)
 ├── [ ] 录制 Demo Video (3-5 min)
-├── [ ] 创建 PPT 演示文稿
-└── [ ] 提交 PR
+└── [ ] 创建 PPT 演示文稿
 ```
 
 ### 7.3 优先级标记

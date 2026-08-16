@@ -1,4 +1,4 @@
-# Evaluation Guide — Radeon-Assistant (作者：RainmeoX, 赛道二)
+# Evaluation Guide — 磐石 Panshi (作者：RainmeoX, 赛道二)
 
 This guide tells a reviewer exactly **how to bring the project up, what to click, and what the expected result is**, so that 作品所有声明 can be reproduced on an AMD Radeon machine. It also maps each 赛道二 judging dimension to the concrete artefact that supports it.
 
@@ -64,9 +64,8 @@ Switch **Interaction → `Agent Task (tools)`**. Now the Planner → Executor �
 | What is it, and how is it built? | [`../README.md`](../README.md), [`project_spec.pdf`](project_spec.pdf), [`architecture.png`](architecture.png) |
 | How do I run it? | [`USER_MANUAL.md`](USER_MANUAL.md) |
 | Does it work? | [`TEST_REPORT.md`](TEST_REPORT.md) (EN) / [`TEST_REPORT.zh-CN.md`](TEST_REPORT.zh-CN.md) (ZH) |
-| Web UI + skills end-to-end evidence | [`WEB_UI_TEST.md`](WEB_UI_TEST.md) — transcript of a scripted human-simulation run through the browser |
 | How fast is it on the Radeon? | [`benchmark_qwen2.5-14b.md`](benchmark_qwen2.5-14b.md) / [`.json`](benchmark_qwen2.5-14b.json) |
-| 项目说明与材料清单见何处？ | [`./README.md`](./README.md) |
+| 项目说明与材料清单见何处？ | [`../README.md`](../README.md) |
 | Integration story | [`DIFY_INTEGRATION.md`](DIFY_INTEGRATION.md), [`CLOUD_RUN.md`](CLOUD_RUN.md) |
 
 ---
@@ -82,9 +81,8 @@ python scripts/benchmark.py --model qwen2.5-14b
 # 2) Rebuild the knowledge base and print the chunk count
 python scripts/init_hardware_rag.py
 
-# 3) Scripted human-simulation run through the Web UI (needs the UI running)
-python workspace/scripts/web_human_test.py all
-#    -> workspace/test_results/web_human_test.{json,md}
+# 3) Review the recorded Web-UI human-simulation evidence (no GPU needed)
+#    -> docs/TEST_REPORT.md (EN) / docs/TEST_REPORT.zh-CN.md (ZH)
 ```
 
 ---
@@ -99,13 +97,13 @@ python workspace/scripts/web_human_test.py all
 | **Domain value (hardware R&D)** | Hardware system prompt, multi-format datasheet RAG with PDF **table** extraction, Verilog / testbench generation | `agent/prompts.py`, `memory/document_parser.py`, `tools/hardware_tools.py`, §A1–A2 |
 | **Safety / controllability** | Five high-risk tools behind an approval gate; switchable safety policy in the UI; JSON-Lines audit trail | `agent/executor.py`, `config.yaml → security`, §A3 |
 | **Usability** | Streamlit UI with two interaction modes, source citations, knowledge-base management, dark mode; CLI; OpenAI-compatible endpoint for Dify | `ui/web_app.py`, `scripts/serve.py`, `DIFY_INTEGRATION.md` |
-| **Engineering quality / honesty** | Documented limitations (no simulator verification), reproducible benchmark, documented ROCm pitfalls and fixes | `README.md` §Scope, `USER_MANUAL.md` §9 |
+| **Engineering quality / honesty** | Documented limitations (Verilog verified via local iverilog/vvp through `simulate_verilog`; still drafting aids), reproducible benchmark, documented ROCm pitfalls and fixes | `README.md` §Scope, `USER_MANUAL.md` §9 |
 
 ---
 
 ## Known limitations (stated up front)
 
-* Generated Verilog / testbenches are **not** verified by a simulator (iverilog / Verilator); they are drafting aids.
+* Generated Verilog / testbenches can be verified locally via the `simulate_verilog` tool, which compiles with **iverilog** and runs with **vvp** (host must have iverilog installed); they remain drafting aids for an engineer.
 * Retrieval quality depends on the corpus: scanned, image-only PDFs produce no text (no OCR).
 * In the Web UI the approval gate is a policy switch rather than a blocking modal, because a Streamlit script run cannot block on terminal input; the CLI keeps the interactive `y/N` prompt. Both paths write the same audit records.
 * Single-GPU configuration is what has been tested; tensor parallelism is wired but untested here.

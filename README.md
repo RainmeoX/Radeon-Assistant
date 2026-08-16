@@ -110,7 +110,7 @@ python app.py --mode web --port 7860   # Web UI
 
 为贴合赛道"数据授权、隐私保护、风险提示、行业边界"要求，明确以下边界：
 
-- **Verilog / Testbench 为 LLM 轻量生成**，当前**未接入 iverilog / Verilog 等仿真器做自动验证**；生成代码是可用草稿，最终需工程师 review 与仿真确认，**不替代人工验证**。
+- **Verilog / Testbench 为 LLM 轻量生成**，已通过 `simulate_verilog` 工具接入本地 **iverilog / vvp** 做编译—仿真闭环验证（需本机安装 iverilog）；生成代码是工程师的起草辅助，最终仍需工程师 review 与仿真确认，**不替代人工验证**。
 - **硬件能力是"通用本地 Agent + 硬件场景特化层"**，并非从零自研的 EDA 引擎；不在强监管医疗 / 金融决策等场景使用。
 - **全部推理在本地完成**，RAG 知识库内容由使用者自行提供并确保授权合规；系统不主动联网抓取。
 - 模型选型 14B 有本地吞吐 / 延迟 benchmark（`docs/benchmark_qwen2.5-14b.md`）支撑，后续将补充 7B / 14B / 32B 系统对比。
@@ -127,7 +127,7 @@ python app.py --mode web --port 7860   # Web UI
 
 ## 迭代计划
 
-1. 接入 iverilog 对生成 Verilog 做仿真自检，让硬件能力形成"生成—验证"闭环。
+1. 扩展 `simulate_verilog` 对复杂 DUT 的覆盖，并补充 7B / 14B 模型能力小基准，进一步夯实"生成—验证"闭环。
 2. 补充 7B / 14B / 32B 横向 benchmark 作为模型选型硬依据。
 3. 沉淀半导体研发任务模板，形成可复用的开源 Agent 组件。
 4. 探索多模态（手册图表 / 版图截图理解）增强硬件 RAG。

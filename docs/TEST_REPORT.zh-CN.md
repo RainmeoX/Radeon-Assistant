@@ -2,7 +2,7 @@
 
 **项目**：Radeon-Assistant（作品名「磐石」）
 **赛道**：赛道二（无界应用 · 本地私有 AI Agent）
-**队伍**：Neoh
+**作者**：RainmeoX
 **测试日期**：2026-08-06
 **被测模型**：Qwen2.5-14B-Instruct（FP16），全程运行在本地 AMD Radeon GPU 上
 
@@ -26,7 +26,7 @@
 | G | 性能基准 | 5 个硬件研发场景 | 平均 27.4 tok/s |
 
 **合计 32 / 32 项功能检查通过。** 已知局限在[第 11 节](#11-已知局限)如实列出 ——
-其中最重要的一条：生成的 HDL **未**经仿真器验证。
+其中说明：生成的 HDL 已可通过 `simulate_verilog` 工具在本地调用 iverilog/vvp 做编译—仿真闭环验证（需本机安装 iverilog）。
 
 ---
 
@@ -153,8 +153,7 @@ C2 是安全相关的关键用例：拒绝必须真正阻止执行，而不能�
 `hardware_tools.set_engine(engine)` 做了一次有意的有状态注入，其余工具函数保持无状态。
 D0 验证这次注入确实发生了。
 
-> 参见[第 11 节](#11-已知局限) —— 生成的 HDL 由 LLM 产出，**未**经 iverilog / Verilator
-> 等仿真器校验。
+> 参见[第 11 节](#11-已知局限) —— 生成的 HDL 由 LLM 产出，可经 simulate_verilog 工具调用本地 iverilog/vvp 做编译—仿真闭环验证（需本机安装 iverilog），但仍属工程师起草辅助
 
 ---
 
@@ -226,9 +225,9 @@ Web UI 采用首次对话时才加载模型的懒加载策略，所以启动很�
 
 作为学习 / 开发阶段的作品，如实列出：
 
-1. **生成的 HDL 未经仿真器验证。** `generate_verilog` / `generate_testbench` 属于 LLM 生成，
-   没有 iverilog/Verilator 环节做门禁，因此产出 RTL 的语法与功能正确性不做保证。
-   接入仿真器做自动自检是最有价值的下一步。
+1. **生成的 HDL 属起草辅助，需工程师 review 确认。** `generate_verilog` / `generate_testbench` 属于 LLM 生成，
+   未强制以 iverilog 仿真作为门禁，因此产出 RTL 的语法与功能正确性建议工程师 review 确认（simulate_verilog 已提供本地编译—仿真闭环作为自助校验）。
+   下一步可将 simulate_verilog 设为提交前的可选自助门禁，并补充更多基准电路覆盖。
 2. **硬件能力属于使用场景特化，不是从零自研的 EDA 引擎。** 它构建在通用 agent 框架之上
    （领域 system prompt + 生成工具 + 手册 RAG）。
 3. **关键词命中率是自动化代理指标**，非人工判分。它可用于 7B/14B/32B 的相对比较，

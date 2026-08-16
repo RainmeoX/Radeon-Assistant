@@ -1,4 +1,4 @@
-# Radeon Cloud 跑通指南（Neoh / Radeon-Assistant）
+# Radeon Cloud 跑通指南（Radeon-Assistant / 磐石 Panshi）
 
 > 本机是 Windows 桌面、无 AMD GPU，无法运行 ROCm 推理。**本指南用于在 Radeon Cloud（Linux + AMD GPU）上把项目一次跑通、录 Demo。**
 > 流程严格对齐仓库根目录 `Radeon-Cloud-User Guide/README.md`，请配合其截图使用。
@@ -26,7 +26,7 @@ cd Panshi-Agent
 1. 打开 https://radeon-global.anruicloud.com/ → 右上角 **Login**（邮箱登录）。
 2. 右上角头像 → **Profile**。
 3. **My Templates** → **Add Template**：
-   - **Title**：随便起，如 `neoh-rocm`。
+   - **Title**：随便起，如 `panshi-rocm`。
    - **Container Image**：选择带 **ROCm + PyTorch** 的官方镜像（PyTorch ROCm 基础镜像）。
    - **Storage**：设为 **Persistent (PVC)** —— 这样 28GB 模型下载后，销毁/重建实例不丢失。
    - （可选）如需 SSH：打开底部 **SSH Access (advanced)** 开关，并在 Profile 里先添加你的 SSH 公钥。
@@ -109,6 +109,6 @@ python app.py --mode web --port 7860
 ---
 
 ## 已知限制（如实记录，提交材料里照此写）
-- Verilog/Testbench 由 LLM 本地生成（轻量方案），**未接 iverilog/Verilator 做仿真验证**；生成的代码需人工或后续接仿真器核对。
+- Verilog/Testbench 由 LLM 本地生成（轻量方案），已通过 `simulate_verilog` 工具接入本地 iverilog/vvp 做编译—仿真闭环验证（需本机安装 iverilog）；仍是工程师起草辅助，非完整 EDA 流程，最终需工程师 review 与仿真确认。
 - 硬件能力是对「硬件研发场景」的使用特化（领域 prompt + 硬件工具 + 硬件 RAG 标签 + Datasheet 表格提取），非自研 EDA 内核。
 - `config.yaml` 默认 14B / FP16；如需更低延迟可改 7B 或量化。

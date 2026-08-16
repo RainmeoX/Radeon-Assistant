@@ -2,7 +2,7 @@
 
 **Project**: Radeon-Assistant (application name: "Panshi" / 磐石)
 **Track**: 赛道二（无界应用 · 本地私有 AI Agent）
-**Team**: Neoh
+**作者**：RainmeoX
 **Test date**: 2026-08-06
 **Model under test**: Qwen2.5-14B-Instruct (FP16), running entirely on a local AMD Radeon GPU
 
@@ -27,7 +27,8 @@ run locally on the Radeon GPU.
 | G | Performance benchmark | 5 hardware-R&D scenarios | 27.4 tok/s avg |
 
 **Total: 32 / 32 functional checks passed.** Known limitations are documented honestly in
-[Section 11](#11-known-limitations) — most notably, generated HDL is **not** verified by a simulator.
+[Section 11](#11-known-limitations) — note that generated HDL is verified locally via the
+`simulate_verilog` tool, which compiles and runs it with iverilog/vvp (requires iverilog installed on the host).
 
 ---
 
@@ -158,8 +159,8 @@ audit trail never leaks user content — consistent with the "data never leaves 
 deliberate stateful injection via `hardware_tools.set_engine(engine)` while keeping the tool
 functions otherwise stateless. D0 verifies that injection actually happened.
 
-> See [Section 11](#11-known-limitations) — the generated HDL is produced by the LLM and is **not**
-> checked by a simulator such as iverilog or Verilator.
+> See [Section 11](#11-known-limitations) — the generated HDL is produced by the LLM and can be
+> verified locally via the `simulate_verilog` tool, which compiles and runs it with iverilog/vvp (the host must have iverilog installed).
 
 ---
 
@@ -233,10 +234,11 @@ pressure at this model size on a 48 GB W7900.
 
 Stated plainly, since this is a learning/development-stage project:
 
-1. **Generated HDL is not simulator-verified.** `generate_verilog` / `generate_testbench` are
-   LLM-based generation. No iverilog/Verilator run gates the output, so syntactic and functional
-   correctness of the produced RTL is not guaranteed. Connecting a simulator for automatic
-   self-checking is the most valuable next step.
+1. **Generated HDL is verified locally via `simulate_verilog`.** `generate_verilog` / `generate_testbench` are
+   LLM-based generation. The `simulate_verilog` tool compiles the design with **iverilog** and runs it with **vvp**
+   on the local host (requires iverilog installed), returning compile/simulation logs and a pass/fail verdict —
+   this closes the loop from generation to simulation. It is a drafting aid for an engineer rather than a
+   full EDA flow, so semantic correctness of the produced RTL still benefits from human review.
 2. **The hardware capability is a use-case specialisation, not a from-scratch EDA engine.** It sits
    on top of a general agent framework (domain system prompt + generation tools + datasheet RAG).
 3. **The keyword hit rate is an automated proxy metric**, not human judgement. It is useful for

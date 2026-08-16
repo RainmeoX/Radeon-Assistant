@@ -1,4 +1,4 @@
-"""Generate the Radeon-Assistant project specification PDF.
+"""Generate the Panshi-Agent project specification PDF.
 
 Usage:
     cd Panshi-Agent
@@ -21,7 +21,7 @@ class SpecPDF(FPDF):
             return
         self.set_font("Helvetica", "", 8)
         self.set_text_color(100, 100, 100)
-        self.cell(0, 8, "Radeon-Assistant - Project Specification | 赛道二 | 作者：RainmeoX", align="L")
+        self.cell(0, 8, "Panshi-Agent - Project Specification | Track 2 | Author: RainmeoX", align="L")
         self.cell(0, 8, f"Page {self.page_no()}", align="R")
         self.ln(8)
 
@@ -31,7 +31,7 @@ class SpecPDF(FPDF):
         self.set_y(-12)
         self.set_font("Helvetica", "", 8)
         self.set_text_color(150, 150, 150)
-        self.cell(0, 8, "GOAI 世界人工智能开源大赛", align="C")
+        self.cell(0, 8, "GOAI World AI Open Competition", align="C")
 
     def chapter_title(self, title):
         self.set_font("Helvetica", "B", 14)
@@ -74,7 +74,7 @@ def main():
     pdf.set_y(80)
     pdf.set_font("Helvetica", "B", 28)
     pdf.set_text_color(44, 62, 80)
-    pdf.cell(0, 14, "Radeon-Assistant", ln=True, align="C")
+    pdf.cell(0, 14, "Panshi-Agent", ln=True, align="C")
     pdf.set_font("Helvetica", "B", 18)
     pdf.set_text_color(52, 73, 94)
     pdf.cell(0, 10, "A Privacy-First Local AI Agent on AMD Radeon GPU", ln=True, align="C")
@@ -82,18 +82,18 @@ def main():
     pdf.set_font("Helvetica", "", 12)
     pdf.set_text_color(80, 80, 80)
     pdf.cell(0, 7, "Project Specification Document", ln=True, align="C")
-    pdf.cell(0, 7, "赛道二（无界应用 · 本地私有 AI Agent）", ln=True, align="C")
+    pdf.cell(0, 7, "Track 2 (Boundless Agents - Local Private AI Agent)", ln=True, align="C")
     pdf.ln(8)
     pdf.set_font("Helvetica", "", 11)
-    pdf.cell(0, 6, "作者：RainmeoX", ln=True, align="C")
-    pdf.cell(0, 6, "Competition: GOAI 世界人工智能开源大赛", ln=True, align="C")
+    pdf.cell(0, 6, "Author: RainmeoX", ln=True, align="C")
+    pdf.cell(0, 6, "Competition: GOAI World AI Open Competition", ln=True, align="C")
     pdf.cell(0, 6, "Date: July 2026", ln=True, align="C")
 
     pdf.set_y(-60)
     pdf.set_font("Helvetica", "I", 9)
     pdf.set_text_color(120, 120, 120)
     pdf.multi_cell(0, 5,
-        "Abstract. Radeon-Assistant is a fully local AI agent system running on AMD Radeon GPUs via the ROCm software stack. "
+        "Abstract. Panshi-Agent is a fully local AI agent system running on AMD Radeon GPUs via the ROCm software stack. "
         "It combines a hand-written Planner-Executor-Reflector agent loop, a FAISS-backed RAG knowledge base, 14 built-in tools, "
         "human-in-the-loop safety controls, and a hardware-R&D specialization layer. No external API is called during inference.",
         align="C")
@@ -102,7 +102,7 @@ def main():
     pdf.add_page()
     pdf.chapter_title("1. Application Scenarios")
     pdf.body_text(
-        "Radeon-Assistant targets scenarios where data privacy, offline availability, and local control are non-negotiable. "
+        "Panshi-Agent targets scenarios where data privacy, offline availability, and local control are non-negotiable. "
         "By running the entire inference pipeline on AMD Radeon GPUs, the system eliminates the latency, cost, and privacy risks "
         "associated with cloud-based LLM APIs."
     )
@@ -233,7 +233,7 @@ def main():
     pdf.bullet("Datasheet parsing: PDF tables (pin tables, parameter tables) are extracted and indexed so they become searchable by the RAG subsystem.")
     pdf.bullet("Hardware generation tools: generate_verilog and generate_testbench use the local LLM to produce synthesizable modules and testbenches, written to ./generated/.")
     pdf.body_text(
-        "This is a usage-scenario specialization, not a from-scratch EDA engine. Generated Verilog/testbenches are not verified by a simulator (e.g., iverilog) in the current version."
+        "This is a usage-scenario specialization, not a from-scratch EDA engine. Generated Verilog/testbenches can be verified locally via the `simulate_verilog` tool, which compiles and runs the design with iverilog/vvp (requires iverilog installed on the host); they remain drafting aids."
     )
 
     # ------------------- 5. Model & Local Deployment Plan -------------------
@@ -305,10 +305,10 @@ def main():
         "Tensor parallelism is configurable but defaults to single-GPU. For higher throughput, users can switch to 7B or explore quantization with vLLM serve."
     )
 
-    # ------------------- 7. Submission Structure -------------------
-    pdf.chapter_title("7. Submission Structure")
+    # ------------------- 7. Repository Layout -------------------
+    pdf.chapter_title("7. Repository Layout")
     pdf.body_text(
-        "本仓库（Panshi-Agent）位于 and includes:"
+        "This repository (Panshi-Agent) is located at and includes:"
     )
     pdf.bullet("agent/ - Planner, Executor, Reflector, audit logger, prompts")
     pdf.bullet("inference/ - vLLM engine wrapper and model loader")
@@ -325,7 +325,7 @@ def main():
     pdf.body_text(
         "The following limitations are recorded objectively to align claims with code reality:"
     )
-    pdf.bullet("Verilog / testbench generation is LLM-based text generation; it is not connected to a simulator (iverilog, Verilator) for automatic verification.")
+    pdf.bullet("Verilog / testbench generation is LLM-based text generation; it is connected to a local simulator via the `simulate_verilog` tool (iverilog/vvp), though it remains a drafting aid.")
     pdf.bullet("Hardware features are usage-scenario specializations on top of a general agent framework, not a from-scratch EDA engine.")
     pdf.bullet("Model selection is backed by a local throughput / latency benchmark (docs/benchmark_qwen2.5-14b.md): 14B is the tested default (27.5 tok/s), 7B also profiled (46 tok/s); 32B remains untested on this 48 GB card.")
     pdf.bullet("ROCm inference requires Linux + AMD GPU; Windows desktop cannot run the ROCm vLLM wheel directly.")
