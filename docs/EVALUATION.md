@@ -66,7 +66,7 @@ Switch **Interaction → `Agent Task (tools)`**. Now the Planner → Executor �
 | Does it work? | [`TEST_REPORT.md`](TEST_REPORT.md) (EN) / [`TEST_REPORT.zh-CN.md`](TEST_REPORT.zh-CN.md) (ZH) |
 | Web UI + skills end-to-end evidence | [`WEB_UI_TEST.md`](WEB_UI_TEST.md) — transcript of a scripted human-simulation run through the browser |
 | How fast is it on the Radeon? | [`benchmark_qwen2.5-14b.md`](benchmark_qwen2.5-14b.md) / [`.json`](benchmark_qwen2.5-14b.json) |
-| Where is the submission checklist? | [`../SUBMISSION.md`](../SUBMISSION.md) |
+| 项目说明与材料清单见何处？ | [`./README.md`](./README.md) |
 | Integration story | [`DIFY_INTEGRATION.md`](DIFY_INTEGRATION.md), [`CLOUD_RUN.md`](CLOUD_RUN.md) |
 
 ---
