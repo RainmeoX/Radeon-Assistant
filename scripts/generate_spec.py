@@ -21,7 +21,7 @@ class SpecPDF(FPDF):
             return
         self.set_font("Helvetica", "", 8)
         self.set_text_color(100, 100, 100)
-        self.cell(0, 8, "Radeon-Assistant - Project Specification | Track 2 | Team Neoh", align="L")
+        self.cell(0, 8, "Radeon-Assistant - Project Specification | 赛道二 | 作者：RainmeoX", align="L")
         self.cell(0, 8, f"Page {self.page_no()}", align="R")
         self.ln(8)
 
@@ -31,7 +31,7 @@ class SpecPDF(FPDF):
         self.set_y(-12)
         self.set_font("Helvetica", "", 8)
         self.set_text_color(150, 150, 150)
-        self.cell(0, 8, "AMD Radeon Hackathon 2026-07", align="C")
+        self.cell(0, 8, "GOAI 世界人工智能开源大赛", align="C")
 
     def chapter_title(self, title):
         self.set_font("Helvetica", "B", 14)
@@ -82,11 +82,11 @@ def main():
     pdf.set_font("Helvetica", "", 12)
     pdf.set_text_color(80, 80, 80)
     pdf.cell(0, 7, "Project Specification Document", ln=True, align="C")
-    pdf.cell(0, 7, "Track 2 - Private AI Agent Development & Local Deployment", ln=True, align="C")
+    pdf.cell(0, 7, "赛道二（无界应用 · 本地私有 AI Agent）", ln=True, align="C")
     pdf.ln(8)
     pdf.set_font("Helvetica", "", 11)
-    pdf.cell(0, 6, "Team: Neoh", ln=True, align="C")
-    pdf.cell(0, 6, "Competition: AMD Radeon Hackathon 2026-07", ln=True, align="C")
+    pdf.cell(0, 6, "作者：RainmeoX", ln=True, align="C")
+    pdf.cell(0, 6, "Competition: GOAI 世界人工智能开源大赛", ln=True, align="C")
     pdf.cell(0, 6, "Date: July 2026", ln=True, align="C")
 
     pdf.set_y(-60)
@@ -308,7 +308,7 @@ def main():
     # ------------------- 7. Submission Structure -------------------
     pdf.chapter_title("7. Submission Structure")
     pdf.body_text(
-        "The submission is located in Panshi-Agent/ and includes:"
+        "本仓库（Panshi-Agent）位于 and includes:"
     )
     pdf.bullet("agent/ - Planner, Executor, Reflector, audit logger, prompts")
     pdf.bullet("inference/ - vLLM engine wrapper and model loader")

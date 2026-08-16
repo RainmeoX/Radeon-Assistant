@@ -1,7 +1,7 @@
 # Radeon-Assistant 功能测试报告
 
 **项目**：Radeon-Assistant（作品名「磐石」）
-**赛道**：Track 2 — 私有 AI Agent 开发与本地部署
+**赛道**：赛道二（无界应用 · 本地私有 AI Agent）
 **队伍**：Neoh
 **测试日期**：2026-08-06
 **被测模型**：Qwen2.5-14B-Instruct（FP16），全程运行在本地 AMD Radeon GPU 上

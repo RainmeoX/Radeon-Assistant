@@ -1,7 +1,7 @@
 # Radeon-Assistant — User & Operation Manual
 
 > Work name: **Radeon-Assistant** (磐石 / "Bedrock")
-> Team: **Neoh** · Track 2 — Private AI Agent Development & Local Deployment
+> Team: **Neoh** · 赛道二（无界应用 · 本地私有 AI Agent）
 > Everything in this manual runs **100 % locally on an AMD Radeon GPU** (ROCm). No external API is called during inference.
 
 This manual is written for a first-time operator (including a judge) who has access to a Linux host with an AMD Radeon GPU. It covers installation, start-up, every screen of the Web UI, the CLI, all 15 agent skills, knowledge-base management, the OpenAI-compatible server, and troubleshooting.

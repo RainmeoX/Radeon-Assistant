@@ -92,7 +92,7 @@ def main():
     )
     ax.text(
         FIG_W / 2, 11.3,
-        "Track 2 — Private AI Agent Development & Local Deployment  |  Team Neoh",
+        "赛道二（无界应用 · 本地私有 AI Agent）  |  作者：RainmeoX",
         ha="center", va="center",
         fontsize=11, color="#555555"
     )

@@ -1,6 +1,6 @@
-# Evaluation Guide — Radeon-Assistant (Team Neoh, Track 2)
+# Evaluation Guide — Radeon-Assistant (作者：RainmeoX, 赛道二)
 
-This guide tells a reviewer exactly **how to bring the project up, what to click, and what the expected result is**, so that every claim in the submission can be reproduced on an AMD Radeon machine. It also maps each Track 2 judging dimension to the concrete artefact that supports it.
+This guide tells a reviewer exactly **how to bring the project up, what to click, and what the expected result is**, so that 作品所有声明 can be reproduced on an AMD Radeon machine. It also maps each 赛道二 judging dimension to the concrete artefact that supports it.
 
 Two paths are provided:
 
@@ -89,7 +89,7 @@ python workspace/scripts/web_human_test.py all
 
 ---
 
-## Track 2 criteria → evidence map
+## 赛道二 criteria → evidence map
 
 | Judging dimension | How this project addresses it | Evidence |
 |---|---|---|

@@ -91,7 +91,7 @@ def main():
     d.text((MARGIN, 108), "A Privacy-First Local AI Agent on AMD Radeon GPU",
             font=SUB, fill=(233, 236, 239))
     d.text((MARGIN, 148),
-           "AMD Radeon Hackathon 2026-07  ·  Track 2 — Private AI Agent Dev & Local Deployment  ·  Team: Neoh",
+           "GOAI 世界人工智能开源大赛  ·  赛道二（无界应用 · 本地私有 AI Agent）  ·  作者：RainmeoX",
            font=SMALL, fill=(180, 188, 196))
     y = 188 + 28
 

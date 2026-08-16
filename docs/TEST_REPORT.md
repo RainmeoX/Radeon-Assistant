@@ -1,7 +1,7 @@
 # Radeon-Assistant — Functional Test Report
 
 **Project**: Radeon-Assistant (application name: "Panshi" / 磐石)
-**Track**: Track 2 — Private AI Agent Development & Local Deployment
+**Track**: 赛道二（无界应用 · 本地私有 AI Agent）
 **Team**: Neoh
 **Test date**: 2026-08-06
 **Model under test**: Qwen2.5-14B-Instruct (FP16), running entirely on a local AMD Radeon GPU

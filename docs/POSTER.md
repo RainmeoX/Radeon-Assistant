@@ -1,6 +1,6 @@
 # Radeon-Assistant — Single-Page Poster
 
-> English single-page poster for AMD Radeon Hackathon 2026-07, Track 2.  
+> English single-page poster for GOAI 世界人工智能开源大赛, 赛道二.  
 > Rendered asset: [`poster.png`](poster.png)  
 > Generator: [`generate_poster.py`](../scripts/generate_poster.py)
 
@@ -12,7 +12,7 @@
 
 A Privacy-First Local AI Agent on AMD Radeon GPU
 
-AMD Radeon Hackathon 2026-07 · Track 2 — Private AI Agent Development & Local Deployment · Team: Neoh
+GOAI 世界人工智能开源大赛 · 赛道二（无界应用 · 本地私有 AI Agent） · 作者：RainmeoX
 
 ---
 

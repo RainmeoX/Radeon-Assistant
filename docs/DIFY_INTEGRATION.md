@@ -3,7 +3,7 @@
 定位：在 AMD Radeon Cloud（ROCm 平台）上把 Qwen2.5-14B 以 OpenAI 兼容服务暴露出来，
 由 Dify 作为前端/编排层接入，实现「100% 本地、数据不出域」的硬件研发私域智能体。
 
-适用场景：AMD 黑客松 Track 2（私有 AI Agent 本地部署）。
+适用场景：GOAI 大赛赛道二（无界应用 · 本地私有 AI Agent）。
 
 ---
 
