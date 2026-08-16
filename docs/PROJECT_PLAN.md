@@ -9,8 +9,8 @@
 本项目是一个**完全本地化部署**的 AI Agent 系统，基于 **AMD Radeon GPU** 与 **ROCm** 软件栈构建。所有推理计算均在本地 GPU 上完成，确保数据隐私与低延迟响应。
 
 **项目名称**：Radeon-Assistant 
-**团队名称**：Neoh 
-**赛道**：Track 2 - 私有 AI Agent 开发与本地部署
+**作者**：RainmeoX 
+**赛道**：GOAI 大赛赛道二（无界应用 · 本地私有 AI Agent）
 
 ### 1.2 核心价值
 
@@ -420,7 +420,7 @@ FAISS 初始化失败 → 跳过 RAG，仅使用基础对话
 | Demo Video | MP4 | 3-5 分钟，演示实际操作 |
 | PPT / Poster | PPT/PDF | 项目介绍 |
 
-### 10.2 PR 标题格式
+### 10.2 作品标识
 
 ```
 Panshi-Agent（磐石） · GOAI 赛道二
@@ -430,4 +430,4 @@ Panshi-Agent（磐石） · GOAI 赛道二
 
 **文档版本**：v1.0 
 **创建日期**：2026-07-18 
-**团队**：Neoh
+**作者**：RainmeoX
