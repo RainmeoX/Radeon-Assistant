@@ -1,57 +1,139 @@
-# Radeon Hackathon 2026-07
+# 磐石 Panshi · 面向半导体研发的本地私有 AI Agent
 
-AMD Radeon 黑客松参赛仓库（fork 自官方模板）。
+> **GOAI 世界人工智能开源大赛 · 无界应用 Boundless Agents · 赛道二（工业制造 · 半导体研发细分场景）参赛作品**
 
-这是参加 AMD Radeon 黑客松的提交仓库，目录结构按赛事要求组织。我的实际项目代码和说明放在对应 Track 的子目录 / 链接里（见下方"我的提交"）。
+磐石（Panshi）是一个**完全运行在本地 AMD GPU 上的私有 AI Agent 系统**，面向半导体 / 硬件研发场景：本地知识库问答、多步任务规划与工具调用、Verilog / Testbench 本地生成、芯片手册解析，以及高危操作的人工审批与审计日志。整套链路（推理、向量检索、工具执行）**不调用任何外部云端 API**，数据不出本机。
 
-## Track 3 starter demo: robot simulation on AMD Radeon GPU
+---
 
-New to robotics, or want to learn how to run robot simulation on AMD GPUs? This reference demo is a quick, hands-on starting point for Track 3 participants — an end-to-end pipeline where a Franka Panda arm picks fruit off a table and places it in a bowl, built on the **Genesis** physics engine and **LeRobot**, running on an AMD Radeon (ROCm) GPU.
+## 为什么做
 
-▶️ **Demo repo & videos:** https://github.com/wangxunx/franka_fruit_pick_demo
+半导体研发工程师在日常工作中面临大量"重复但不简单"的任务：
 
-What you'll learn:
-- Set up a robot simulation environment on an AMD Radeon GPU (ROCm), using the prebuilt ROCm PyTorch wheels
-- Build a scene and run physics simulation with **Genesis**
-- Record data, apply domain randomization, and train a visuomotor policy with **LeRobot**
-- Go end-to-end — from a scripted pick-and-place to a trained, closed-loop policy, with evaluation videos
+| 真实痛点 | 磐石的做法 |
+|---------|-----------|
+| 芯片手册 / 参考文档动辄上千页，查找引脚、参数、时序繁琐 | 本地 RAG 知识库，PDF 表格 / 引脚自动抽取并向量化检索 |
+| 写 Verilog 模块、Testbench 起手慢、易出错 | `generate_verilog` / `generate_testbench` 工具按需求本地生成可运行草稿 |
+| 多步任务（查手册 → 写代码 → 跑验证 → 改）需要反复切换工具 | 手写 Planner→Executor→Reflector 闭环自动编排 |
+| 研发资料涉密，不能上公有云大模型 | **全链路本地推理**，敏感数据不出机 |
 
-> Note: this is a learning reference to show how to run simulation and training on an AMD GPU with `genesis-world` + `lerobot`; the trained model's success rate is not guaranteed.
+---
 
-## 如何参赛 / 提交
+## 核心能力
 
-**pls fork this repo and open a pull request including the stuff that is mentioned in Rules&conditions of luma page. the title of pull request should be like "Track x, Team name, your application name"**
+- **本地私有推理**：Qwen2.5（14B / 7B FP16）通过 vLLM + ROCm 跑在 AMD Radeon（实测 W7900），推理全程无外部 API 调用。
+- **手写 Agent 闭环**：Planner 分解任务 → Executor 逐步执行 → Reflector 评估结果 → 必要时重试，非外部框架编排。
+- **14 个内置工具**：覆盖文件 / Shell / 代码 / 系统 / 硬件五类，注册中心自动注册。
+- **本地 RAG 知识库**：FAISS（IndexFlatL2）+ all-MiniLM-L6-v2，支持 PDF / DOCX / MD / TXT，PDF 表格与引脚表可抽取建库。
+- **人工审批（HITL）+ 审计**：删除 / 写文件 / 执行命令 / 执行代码等高危操作默认需显式批准；所有动作写入 JSON-Lines 审计日志（聊天内容仅记长度摘要）。
+- **硬件研发特化层**：硬件领域 system prompt + 硬件生成工具 + 硬件知识库标签，让 Agent 以研发视角作答并引用手册来源。
+- **双界面**：Streamlit Web UI + CLI。
 
-> [!IMPORTANT]
-> Team name was an optional field on the Luma registration form. If you did not fill in a team name when you registered, please use your own name instead, so the title of the pull request should be like **"Track x, Your name, your application name"**.
+---
 
-> [!NOTE]
-> All submission materials, project descriptions, and Pull Requests should be submitted in English.
+## 一个完整的任务闭环
 
-以下内容为赛事官方说明，原样保留：
+以"为某 SPI 控制器生成 Verilog 模块并写入文件"为例：
 
-- 参赛与 AMD Radeon GPU 使用指引见 [官方 README](https://github.com/AMD-DEV-CONTEST/Radeon-hackathon-2026-07/blob/main/Radeon-Cloud-User%20Guide/README.md)
-- **提交方式**：fork 本仓库，开 Pull Request，标题格式为 `Track x, Team name, your application name`
-- 所有提交材料、项目描述和 PR **需使用英文**
+1. **用户提交任务**：自然语言描述需求（"生成一个 8 位 SPI 主设备控制器"）。
+2. **Planner 规划**：拆解为「查硬件知识库 → 生成 Verilog → 写入 `generated/` → 自检语法」等子步骤。
+3. **知识增强**：Reflector / Executor 先检索本地芯片手册 RAG，提取相关寄存器 / 时序约束作为上下文。
+4. **工具执行**：`generate_verilog` 产出代码草稿，`write_file` 落盘到 `generated/`。
+5. **人工审批**：落盘与任何写操作前弹出 HITL 确认，用户批准后才执行。
+6. **Reflector 评估**：检查产出是否满足需求、是否引用了正确手册来源；不满足则回到 Planner 重规划。
+7. **审计归档**：本次任务的所有步骤、批准记录、结果写入 `logs/audit.log`。
 
-## 各 Track 提交要求（摘要）
+> 闭环中每一步都在本地完成，无任何数据离开本机。
 
-- **Track 1 · 多模态内容创作工具**：项目文档(PDF) + 源码(含 README) + 演示视频(3–5min) + 补充材料(PPT/Poster 任选)
-- **Track 2 · 私有 AI Agent 本地部署**：规格文档 + 源码(含 README) + 演示视频 + 补充材料
-- **Track 3 · 物理 AI / 机器人仿真**：技术报告 + 源码(建议带 Docker) + 复现 README + 演示视频 + 补充材料
+---
 
-> 详细规则以官方 Luma 页面和仓库为准。复现 README 需包含环境搭建、执行使用、依赖说明、逐步复现步骤，让评审能复现结果。
+## 架构（分层）
 
-## 我的提交
+1. **用户层** — Streamlit Web UI / CLI 入口
+2. **Agent 层** — Planner（任务分解）→ Executor（步骤执行）→ Reflector（结果评估）
+3. **安全层** — 人工审批网关 + 审计日志
+4. **工具层** — 14 个注册工具（文件 / Shell / 代码 / 系统 / 硬件）
+5. **记忆层** — 短期对话缓冲 + FAISS 长期向量库 + 文档解析（含 PDF 表格抽取）
+6. **推理层** — vLLM（ROCm 后端）+ Qwen2.5
+7. **硬件层** — AMD Radeon GPU（实测 Radeon Pro W7900）
 
-- **参加 Track**：Track 2 · 私有 AI Agent 开发与本地部署
-- **项目简介**：Radeon-Assistant（对外作品名「磐石」）。一个基于 AMD Radeon GPU + ROCm 的**本地私有 AI Agent 系统**，定位为学习 / 开发阶段作品。推理全程在本地 GPU 完成，支持本地知识库（RAG）、工具调用、多步任务规划，以及高危操作的人工审批与审计日志。近期补充了面向**硬件研发**的使用场景特化（硬件领域 system prompt、Verilog/Testbench 本地生成工具、芯片手册 PDF 表格 / 引脚解析）。
-- **用的显卡**：AMD Radeon Pro W7900（Radeon Cloud，单卡 48GB）
-- **Demo / 代码位置**：`submissions/Neoh/`（说明见该目录 README.md）
+架构图见 `docs/architecture.png`，规格说明见 `docs/project_spec.pdf`。
 
-## Reflection
+---
 
-- **ROCm 跑通体验**：在 Radeon Cloud 的 W7900 上用 vLLM + ROCm 7.2.1 跑通了 Qwen2.5（14B / 7B FP16）。W7900 / RX7900 属 gfx1100，需在 vLLM 前设置 `HSA_OVERRIDE_GFX_VERSION=11.0.0` 才能被识别。实测 14B 约 27.5 tok/s、7B 约 46 tok/s。
-- **踩的坑**：① 消费级 / 专业卡 gfx1100 不被 vLLM 官方 wheel 默认识别，必须 override GFX 版本；② 多卡张量并行（TP）必须用 spawn 启动；③ Windows 桌面环境无法跑 ROCm 推理，需 Linux + AMD GPU（本地开发靠 Radeon Cloud）。
-- **当前局限（客观）**：模型选型 14B 还缺系统的对比评测数据；Verilog / Testbench 目前是 LLM 轻量生成（不接 iverilog 等仿真器做自动验证）；硬件能力属于「使用场景特化」，并非从零自研的 EDA 引擎。
-- **下次改进**：补 7B / 14B / 32B 小评测作为选型依据；考虑接 iverilog 做生成代码的仿真自检；把更多真实芯片手册纳入硬件知识库。
+## 技术栈
+
+| 模块 | 实现 |
+|------|------|
+| 推理 | Qwen2.5（14B-Instruct FP16 默认；7B 亦测）via vLLM + ROCm |
+| RAG | FAISS (IndexFlatL2) + all-MiniLM-L6-v2；PDF/DOCX/MD/TXT |
+| 工具 | 14 个内置工具，注册中心自动注册 |
+| 规划 | Planner 分解 → Executor 执行 → Reflector 评估 → 重试 |
+| 安全 | 高危操作 HITL 审批 + JSON-Lines 审计日志 |
+| 界面 | Streamlit Web UI + CLI |
+| 硬件 | AMD Radeon Pro W7900（Radeon Cloud，单卡 48GB） |
+
+实测吞吐（Radeon Pro W7900，ROCm 7.14，vLLM）：Qwen2.5-14B FP16 ≈ 27.5 tok/s；7B FP16 ≈ 46 tok/s。
+
+---
+
+## 快速开始
+
+> 需 Linux + AMD GPU（ROCm 环境）。Windows 桌面无法跑 ROCm 推理。
+
+```bash
+git clone https://github.com/RainmeoX/Panshi-Agent.git
+cd Panshi-Agent
+
+# 1) 安装 ROCm 版深度学习栈（仅用 AMD 源，切勿 pip 装 CUDA 版）
+bash install_rocm.sh
+
+# 2) 下载模型（HuggingFace / hf-mirror / ModelScope 自动回退）
+python scripts/download_model.py --model qwen2.5-14b
+
+# 3) 可选：初始化本地知识库
+mkdir -p data/documents
+# cp your.pdf your.docx your.md data/documents/
+python scripts/init_rag.py
+
+# 4) 启动（先加载 ROCm 环境）
+source setenv-rocm.sh
+python app.py --mode web --port 7860   # Web UI
+# 或 python app.py --mode cli          # 命令行
+```
+
+硬件研发知识库：`python scripts/init_hardware_rag.py`（放入 datasheet / 参考手册 / errata 后运行）。
+
+---
+
+## 诚实的边界与合规说明（赛道合规要求）
+
+为贴合赛道"数据授权、隐私保护、风险提示、行业边界"要求，明确以下边界：
+
+- **Verilog / Testbench 为 LLM 轻量生成**，当前**未接入 iverilog / Verilog 等仿真器做自动验证**；生成代码是可用草稿，最终需工程师 review 与仿真确认，**不替代人工验证**。
+- **硬件能力是"通用本地 Agent + 硬件场景特化层"**，并非从零自研的 EDA 引擎；不在强监管医疗 / 金融决策等场景使用。
+- **全部推理在本地完成**，RAG 知识库内容由使用者自行提供并确保授权合规；系统不主动联网抓取。
+- 模型选型 14B 有本地吞吐 / 延迟 benchmark（`docs/benchmark_qwen2.5-14b.md`）支撑，后续将补充 7B / 14B / 32B 系统对比。
+
+---
+
+## 可验证材料
+
+- **Demo 视频**：https://t.bilibili.com/1233490160518168609 （本地推理 + HITL 审批 + 审计 + 硬件任务生成）
+- **架构图 / 规格书**：`docs/architecture.png`、`docs/project_spec.pdf`
+- **功能测试报告**：`docs/TEST_REPORT.md`（含 Agent 闭环、RAG、工具调用、HITL、Web UI）
+
+---
+
+## 迭代计划
+
+1. 接入 iverilog 对生成 Verilog 做仿真自检，让硬件能力形成"生成—验证"闭环。
+2. 补充 7B / 14B / 32B 横向 benchmark 作为模型选型硬依据。
+3. 沉淀半导体研发任务模板，形成可复用的开源 Agent 组件。
+4. 探索多模态（手册图表 / 版图截图理解）增强硬件 RAG。
+
+---
+
+## 作者
+
+RainmeoX（个人开发）。许可证：MIT。

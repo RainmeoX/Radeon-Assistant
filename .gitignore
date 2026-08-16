@@ -1,16 +1,6 @@
 # ============================================
-# Radeon Hackathon 2026-07 — 根 .gitignore
-# （submissions/Neoh/ 内的 models/ data/ logs/ 等由该子目录的 .gitignore 覆盖）
+# Panshi (磐石) .gitignore
 # ============================================
-
-# ---- WorkBuddy 本地记忆 / 运行时（含个人记忆，禁止上库）----
-.workbuddy/
-
-# ---- 其他 AI 工具的临时规划目录（非项目交付物）----
-.trae/
-
-# ---- Radeon Cloud 一键启动运行时产物（非交付物，禁止上库）----
-.amd-oneclick-source
 
 # ---- Python ----
 __pycache__/
@@ -23,33 +13,48 @@ develop-eggs/
 dist/
 downloads/
 eggs/
-.installed.cfg
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
 *.egg-info/
-.venv/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ---- 虚拟环境 ----
 venv/
 env/
 ENV/
+env.bak/
+venv.bak/
+.venv/
+.python-version
 
-# ---- Node（如有前端）----
-node_modules/
-package-lock.json
-yarn.lock
+# ---- 模型文件（体积大，不入库）----
+models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
 
-# ---- 环境变量与密钥（防泄露）----
-.env
-.env.*
-secrets.json
-*.pem
-*.key
-*.p12
-*.pfx
-config.local.yaml
+# ---- 数据与索引（运行时生成）----
+data/
+!data/.gitkeep
+*.faiss
+*.pkl
 
-# ---- 日志（根级，若有）----
+# ---- 日志 ----
+logs/
 *.log
 audit.log
 
-# ---- IDE / 编辑器 ----
+# ---- IDE ----
 .idea/
 .vscode/
 *.swp
@@ -57,9 +62,44 @@ audit.log
 *~
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# ---- 临时 ----
+# ---- 测试与覆盖率 ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ---- 环境变量与密钥（防止泄露）----
+.env
+.env.local
+.env.*.local
+secrets.json
+config.local.yaml
+
+# ---- Streamlit ----
+.streamlit/secrets.toml
+
+# ---- 临时文件 ----
 *.tmp
 *.bak
 *.orig
+
+# ---- 开发期工作区（测试脚本 / 日志 / 临时索引，不入库）----
+workspace/
+
+# ---- 硬件工具运行时生成物（Verilog / Testbench）----
+generated/
+
+# ---- 仓库根特有（WorkBuddy 本地记忆 / IDE / Radeon Cloud 运行时，禁止上库）----
+.workbuddy/
+.trae/
+.amd-oneclick-source

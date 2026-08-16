@@ -53,7 +53,7 @@ Qwen2.5-14B-Instruct  (ROCm / W7900, FP16)
 ## Step 1 — 起 14B 的 OpenAI 兼容服务
 
 ```bash
-cd submissions/Neoh
+cd Panshi-Agent
 python scripts/serve.py --model qwen2.5-14b
 ```
 

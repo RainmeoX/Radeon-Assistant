@@ -1,7 +1,7 @@
 """Generate the Radeon-Assistant single-page poster (poster.png).
 
 Usage:
-    cd submissions/Neoh
+    cd Panshi-Agent
     python scripts/generate_poster.py
 
 Output:
@@ -189,7 +189,7 @@ def main():
     # ---------------- Footer ----------------
     d.rectangle([0, y, W, H], fill=NAVY)
     fy = y + 24
-    d.text((MARGIN, fy), "Repository:  github.com/RainmeoX/Radeon-hackathon-2026-07  (submissions/Neoh)",
+    d.text((MARGIN, fy), "Repository:  github.com/RainmeoX/Panshi-Agent  (Panshi-Agent)",
            font=SMALL_B, fill=WHITE)
     fy += 26
     d.text((MARGIN, fy), "Demo: local Web UI + CLI (no cloud dependency) — demo video included in repository",

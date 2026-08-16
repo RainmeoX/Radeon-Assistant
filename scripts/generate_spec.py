@@ -1,7 +1,7 @@
 """Generate the Radeon-Assistant project specification PDF.
 
 Usage:
-    cd submissions/Neoh
+    cd Panshi-Agent
     python scripts/generate_spec.py
 
 Output:
@@ -308,7 +308,7 @@ def main():
     # ------------------- 7. Submission Structure -------------------
     pdf.chapter_title("7. Submission Structure")
     pdf.body_text(
-        "The submission is located in submissions/Neoh/ and includes:"
+        "The submission is located in Panshi-Agent/ and includes:"
     )
     pdf.bullet("agent/ - Planner, Executor, Reflector, audit logger, prompts")
     pdf.bullet("inference/ - vLLM engine wrapper and model loader")

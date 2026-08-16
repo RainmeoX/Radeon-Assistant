@@ -259,7 +259,7 @@ Stated plainly, since this is a learning/development-stage project:
 
 ## 12. Reproduction Steps
 
-All commands run from `submissions/Neoh/` on a Linux host with an AMD GPU.
+All commands run from `Panshi-Agent/` on a Linux host with an AMD GPU.
 
 ### 12.1 Install
 

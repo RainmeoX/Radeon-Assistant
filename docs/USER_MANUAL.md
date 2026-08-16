@@ -28,8 +28,8 @@ For the **evaluation walkthrough** (what to click, in what order, and what to ex
 ## 2. Installation (one time)
 
 ```bash
-git clone https://github.com/RainmeoX/Radeon-hackathon-2026-07.git
-cd Radeon-hackathon-2026-07/submissions/Neoh
+git clone https://github.com/RainmeoX/Panshi-Agent.git
+cd Panshi-Agent
 
 # 1) Create the Python 3.14 venv and install the ROCm stack
 bash install_rocm.sh                  # creates /opt/venv314, installs torch/vLLM/flash-attn (ROCm)
@@ -259,7 +259,7 @@ After editing, click **Reload model** in the sidebar (or restart) so the cached 
 ## 10. File map (where to look)
 
 ```
-submissions/Neoh/
+Panshi-Agent/
 ├── app.py                     # entry point: --mode web | cli  (sets ROCm env first)
 ├── config.yaml                # single source of truth
 ├── setenv-rocm.sh             # runtime environment loader

@@ -246,7 +246,7 @@ Web UI 采用首次对话时才加载模型的懒加载策略，所以启动很�
 
 ## 12. 复现步骤
 
-以下命令均在 `submissions/Neoh/` 目录下、带 AMD GPU 的 Linux 主机上执行。
+以下命令均在 `Panshi-Agent/` 目录下、带 AMD GPU 的 Linux 主机上执行。
 
 ### 12.1 安装
 

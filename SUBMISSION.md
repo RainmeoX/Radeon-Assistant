@@ -1,7 +1,7 @@
 # Track 2 Submission Checklist — Team Neoh
 
 > PR title: `Track 2, Neoh, Radeon-Assistant`  
-> Work directory: `submissions/Neoh/`
+> Work directory: `Panshi-Agent/`
 
 ## Project Identity
 

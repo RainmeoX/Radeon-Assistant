@@ -14,7 +14,7 @@ Two paths are provided:
 ### A0. Bring-up (2 min, once)
 
 ```bash
-cd submissions/Neoh
+cd Panshi-Agent
 source setenv-rocm.sh                 # ROCm env + venv  (must be sourced in every new shell)
 rocm-smi --showmemuse                 # expect 0 % — no leftover vLLM worker
 python app.py --mode web --port 7860

@@ -155,7 +155,7 @@ Action (行动): code_interpreter("统计代码...")
 ### 4.1 项目目录结构
 
 ```
-submissions/Neoh/
+Panshi-Agent/
 ├── app.py # 应用入口 (web / cli)
 ├── config.yaml # 全局配置
 ├── requirements.txt # 依赖列表 (CPU 侧; DL 栈见 install_rocm.sh)

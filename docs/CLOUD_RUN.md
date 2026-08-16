@@ -11,13 +11,13 @@
 
 **方式 A — 从 fork 拉取（推荐，需先 push 到你的 fork）**
 ```bash
-git clone https://github.com/RainmeoX/Radeon-hackathon-2026-07.git
-cd Radeon-hackathon-2026-07/submissions/Neoh
+git clone https://github.com/RainmeoX/Panshi-Agent.git
+cd Panshi-Agent
 ```
 > 若本地改动尚未 push，请先在本机 `git push -u origin main`（需要 GitHub 认证，见仓库根 README 提交说明）。
 
 **方式 B — 手动上传**
-在 JupyterLab 左侧文件浏览器点 `↑` 上传 `submissions/Neoh` 整个文件夹，然后 `cd` 进该目录。
+在 JupyterLab 左侧文件浏览器点 `↑` 上传 `Panshi-Agent` 整个文件夹，然后 `cd` 进该目录。
 
 ---
 
@@ -48,7 +48,7 @@ cd Radeon-hackathon-2026-07/submissions/Neoh
 ## 3. 安装依赖 + vLLM(ROCm)
 
 ```bash
-cd submissions/Neoh # 或你上传的目录
+cd Panshi-Agent # 或你上传的目录
 bash install_rocm.sh
 ```
 

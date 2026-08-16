@@ -73,6 +73,6 @@ Measured on AMD Radeon Cloud (Radeon Pro W7900D, 48 GB VRAM, single GPU, ROCm 7.
 
 ## Footer
 
-- **Repository:** github.com/RainmeoX/Radeon-hackathon-2026-07 (submissions/Neoh)
+- **Repository:** github.com/RainmeoX/Panshi-Agent (Panshi-Agent)
 - **Demo:** local Web UI + CLI (no cloud dependency) — demo video included in repository
 - **Privacy note:** All inference runs locally on AMD Radeon — no external API is called.

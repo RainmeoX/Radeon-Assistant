@@ -1,7 +1,7 @@
 """Generate the Radeon-Assistant architecture diagram (PNG).
 
 Usage:
-    cd submissions/Neoh
+    cd Panshi-Agent
     python scripts/generate_architecture.py
 
 Output:
